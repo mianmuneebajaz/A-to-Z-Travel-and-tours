@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>15 day Umrah, 4 Star | A to Z Travel & Tours</title>
+<link rel="stylesheet" href="assets/styles.css">
+<style>
+  .crumbs { font-size: .85rem; color: var(--ink-3); padding: 22px 0 14px; }
+  .crumbs a:hover { color: var(--ink); }
+  .gallery { display: grid; grid-template-columns: 2fr 1fr 1fr; grid-template-rows: 210px 210px; gap: 10px; border-radius: 18px; overflow: hidden; }
+  .gallery img { width: 100%; height: 100%; object-fit: cover; }
+  .gallery img:first-child { grid-row: span 2; }
+  .layout { display: grid; grid-template-columns: 1fr 380px; gap: 48px; padding: 36px 0 96px; align-items: start; }
+  .title-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px; }
+  .keyfacts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; margin: 28px 0 40px; }
+  .keyfacts div { background: #fff; padding: 16px 18px; }
+  .keyfacts b { display: block; font-size: 1rem; }
+  .keyfacts span { font-size: .8rem; color: var(--ink-3); }
+  .block { padding: 36px 0; border-top: 1px solid var(--line); }
+  .block h2 { font-size: 1.6rem; margin-bottom: 20px; }
+  .hotel { display: grid; grid-template-columns: 220px 1fr; gap: 20px; padding: 16px; margin-bottom: 14px; }
+  .hotel img { width: 100%; height: 150px; object-fit: cover; border-radius: 10px; }
+  .hotel .meta { display: flex; gap: 16px; flex-wrap: wrap; font-size: .86rem; color: var(--ink-2); margin: 8px 0 14px; }
+  .hotel .meta span { display: flex; gap: 6px; align-items: center; }
+  .hotel .meta svg { width: 16px; height: 16px; color: var(--teal); }
+  .stars-sm { display: inline-flex; gap: 1px; color: var(--brass); vertical-align: middle; margin-left: 6px; }
+  .stars-sm svg { width: 13px; height: 13px; }
+  .earth { display: flex; gap: 8px; flex-wrap: wrap; }
+  .days { display: grid; }
+  .day { display: grid; grid-template-columns: 84px 1fr; gap: 18px; padding: 16px 0; border-bottom: 1px dashed var(--line); }
+  .day:last-child { border-bottom: 0; }
+  .day .d { font-weight: 700; color: var(--teal); font-size: .88rem; }
+  .day p { font-size: .92rem; color: var(--ink-2); margin-top: 4px; }
+  .incl { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+  .incl ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; font-size: .92rem; color: var(--ink-2); }
+  .incl li { display: flex; gap: 10px; }
+  .incl li svg { width: 18px; height: 18px; flex: none; margin-top: 2px; color: var(--teal); }
+  .incl .no li svg { color: var(--danger); }
+  table.rates { width: 100%; border-collapse: collapse; font-size: .92rem; }
+  table.rates th, table.rates td { text-align: left; padding: 14px 16px; border-bottom: 1px solid var(--line); }
+  table.rates th { font-size: .78rem; color: var(--ink-3); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; background: var(--sand); }
+  table.rates td strong { font-family: var(--display); font-size: 1.05rem; font-weight: 600; }
+  .side { position: sticky; top: 100px; display: grid; gap: 14px; }
+  .book-card { padding: 24px; display: grid; gap: 16px; box-shadow: var(--shadow); }
+  .book-card .from strong { font-family: var(--display); font-size: 2rem; font-weight: 600; display: block; line-height: 1.1; }
+  .dates { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .date { border: 1px solid var(--line); border-radius: 10px; padding: 8px; text-align: center; font-size: .8rem; cursor: pointer; background: #fff; }
+  .date b { display: block; font-size: .95rem; }
+  .date.on { border-color: var(--teal); background: var(--teal-soft); color: var(--teal); }
+  .date.full { opacity: .45; text-decoration: line-through; cursor: not-allowed; }
+  .helper { padding: 18px 20px; display: flex; gap: 14px; align-items: center; font-size: .88rem; }
+  .helper .avatar { width: 44px; height: 44px; border-radius: 50%; background: var(--teal); color: #fff; display: grid; place-items: center; font-weight: 700; flex: none; }
+  @media (max-width: 1000px) { .layout { grid-template-columns: 1fr; } .side { position: static; } .keyfacts { grid-template-columns: 1fr 1fr; } .hotel { grid-template-columns: 1fr; } }
+  .rates-wrap { overflow-x: auto; }
+  @media (max-width: 720px) {
+    .gallery { grid-template-columns: 1fr 1fr; grid-template-rows: 220px 110px 110px; }
+    .gallery img:first-child { grid-row: auto; grid-column: 1 / -1; }
+    .gallery img:nth-child(n+4) { display: none; }
+    .gallery { grid-template-rows: 220px 120px; }
+    .incl { grid-template-columns: 1fr; }
+    .day { grid-template-columns: 1fr; gap: 4px; }
+    table.rates th, table.rates td { padding: 12px 10px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="wrap">
+    <div class="left"><a href="tel:+923174504353">+92 317 4504353</a><a class="hide-sm" href="#">info@atoztravel.pk</a></div>
+    <div class="right">
+      <select aria-label="Language"><option>English</option><option>اردو</option><option>العربية</option></select>
+      <select aria-label="Currency" data-currency><option>PKR</option><option>GBP</option><option>USD</option><option>EUR</option><option>SAR</option><option>AED</option></select>
+    </div>
+  </div>
+</div>
+<header class="header">
+  <div class="wrap">
+    <a href="index.html" class="logo"><img class="logo-mark" src="assets/logo-mark.svg" alt=""><span>A TO Z<small>Travel and Tours</small></span></a>
+    <nav class="nav">
+      <a href="index.html#home">Home</a><a href="index.html#umrah" class="active">Umrah</a><a href="index.html#hajj">Hajj</a><a href="index.html#pakistan">Pakistan Tours</a><a href="index.html#international">International</a><a href="index.html#couples">Couples</a><a href="index.html#reviews">Reviews</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a>
+    </nav>
+    <a href="index.html#book" class="btn btn-brass">Book now</a>
+    <button class="btn btn-ghost btn-sm menu-btn" aria-label="Menu"><svg class="icon"><use href="#i-menu"/></svg></button>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="crumbs"><a href="index.html">Home</a> / <a href="index.html#umrah">Umrah</a> / 4 Star</div>
+  <div class="gallery">
+    <img src="https://images.unsplash.com/photo-1592326871020-04f58c1a52f3?w=1400&q=70&auto=format&fit=crop" alt="">
+    <img src="https://images.unsplash.com/photo-1720549973451-018d3623b55a?w=700&q=70&auto=format&fit=crop" alt="">
+    <img src="https://images.unsplash.com/photo-1711261817080-8f064416206c?w=700&q=70&auto=format&fit=crop" alt="">
+    <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=700&q=70&auto=format&fit=crop" alt="">
+    <img src="https://images.unsplash.com/photo-1692566123227-0f68f1b9dac6?w=700&q=70&auto=format&fit=crop" alt="">
+  </div>
+
+  <div class="layout">
+    <div>
+      <div class="title-row"><span class="chip chip-teal">4 Star</span><span class="chip">15 days, 14 nights</span><span class="chip">Departs Lahore</span></div>
+      <h1 style="font-size:clamp(2rem,4vw,2.9rem)">15 day Umrah, 4 Star</h1>
+      <p style="margin-top:14px;color:var(--ink-2);max-width:640px">Eight nights in Makkah a short walk from the Haram, six nights in Madinah, Saudia flights and private transport between cities. Suited to families and first-time pilgrims.</p>
+
+      <div class="keyfacts">
+        <div><b>Saudia, direct</b><span>LHE to JED, MED to LHE</span></div>
+        <div><b>Umrah visa</b><span>Processed in 3 to 5 days</span></div>
+        <div><b>Private GMC</b><span>All transfers</span></div>
+        <div><b>Breakfast</b><span>Full board on request</span></div>
+      </div>
+
+      <div class="block" style="border-top:0;padding-top:0">
+        <h2>Hotels</h2>
+        <div class="card hotel">
+          <img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=600&q=70&auto=format&fit=crop" alt="">
+          <div>
+            <b>Makkah hotel</b><span class="stars-sm"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span>
+            <div class="meta"><span><svg><use href="#i-bed"/></svg>8 nights</span><span><svg><use href="#i-pin"/></svg>450 m to Haram, Ibrahim Khalil Road</span><span><svg><use href="#i-clock"/></svg>6 min walk</span></div>
+            <div class="earth">
+              <a class="btn btn-primary btn-sm" target="_blank" href="https://earth.google.com/web/@21.4195,39.8247,320a,600d,35y,0h,60t,0r"><svg class="icon"><use href="#i-earth"/></svg>View in Google Earth</a>
+              <a class="btn btn-ghost btn-sm" href="#">Street view</a>
+            </div>
+          </div>
+        </div>
+        <div class="card hotel">
+          <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=600&q=70&auto=format&fit=crop" alt="">
+          <div>
+            <b>Madinah hotel</b><span class="stars-sm"><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg><svg><use href="#i-star"/></svg></span>
+            <div class="meta"><span><svg><use href="#i-bed"/></svg>6 nights</span><span><svg><use href="#i-pin"/></svg>300 m to Masjid an-Nabawi, gate 21</span><span><svg><use href="#i-clock"/></svg>4 min walk</span></div>
+            <div class="earth">
+              <a class="btn btn-primary btn-sm" target="_blank" href="https://earth.google.com/web/@24.4687,39.6112,650a,600d,35y,0h,60t,0r"><svg class="icon"><use href="#i-earth"/></svg>View in Google Earth</a>
+              <a class="btn btn-ghost btn-sm" href="#">Street view</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="block">
+        <h2>Rates per person</h2>
+        <div class="rates-wrap"><table class="rates">
+          <thead><tr><th>Room sharing</th><th>Adult</th><th>Child 2 to 11</th><th>Infant</th></tr></thead>
+          <tbody>
+            <tr><td>Quad (4 per room)</td><td><strong data-pkr="365000"></strong></td><td data-pkr="318000"></td><td data-pkr="95000"></td></tr>
+            <tr><td>Triple</td><td><strong data-pkr="389000"></strong></td><td data-pkr="318000"></td><td data-pkr="95000"></td></tr>
+            <tr><td>Double</td><td><strong data-pkr="432000"></strong></td><td data-pkr="318000"></td><td data-pkr="95000"></td></tr>
+          </tbody>
+        </table></div>
+        <p class="small muted" style="margin-top:12px">Airfare is subject to availability at the time of booking. Quotation valid for 48 hours.</p>
+      </div>
+
+      <div class="block">
+        <h2>Day by day</h2>
+        <div class="days">
+          <div class="day"><span class="d">Day 1</span><div><b>Lahore to Jeddah, transfer to Makkah</b><p>Enter ihram before the miqat. Our representative meets you at Jeddah airport. Check in and perform Umrah with the group guide.</p></div></div>
+          <div class="day"><span class="d">Day 2 to 8</span><div><b>Makkah</b><p>Prayers at Masjid al-Haram. Ziyarat on day 4 to Mount Arafat, Muzdalifah, Mina, Jabal al-Nour and Jabal Thawr.</p></div></div>
+          <div class="day"><span class="d">Day 9</span><div><b>Makkah to Madinah</b><p>Private transfer by road, about 5 hours. Haramain train available as an upgrade.</p></div></div>
+          <div class="day"><span class="d">Day 10 to 14</span><div><b>Madinah</b><p>Prayers at Masjid an-Nabawi. Ziyarat to Quba, Uhud and Masjid al-Qiblatayn.</p></div></div>
+          <div class="day"><span class="d">Day 15</span><div><b>Madinah to Lahore</b><p>Transfer to Madinah airport for the return flight.</p></div></div>
+        </div>
+      </div>
+
+      <div class="block incl">
+        <div><h2>Included</h2><ul>
+          <li><svg><use href="#i-check"/></svg>Umrah visa and Saudi insurance</li>
+          <li><svg><use href="#i-check"/></svg>Return economy flights, 2 × 23 kg</li>
+          <li><svg><use href="#i-check"/></svg>14 nights in 4 star hotels</li>
+          <li><svg><use href="#i-check"/></svg>All transfers by private vehicle</li>
+          <li><svg><use href="#i-check"/></svg>Ziyarat in Makkah and Madinah</li>
+          <li><svg><use href="#i-check"/></svg>Local SIM with data</li>
+        </ul></div>
+        <div class="no"><h2>Not included</h2><ul>
+          <li><svg><use href="#i-swap"/></svg>Lunch and dinner</li>
+          <li><svg><use href="#i-swap"/></svg>Haramain train upgrade</li>
+          <li><svg><use href="#i-swap"/></svg>Extra baggage</li>
+          <li><svg><use href="#i-swap"/></svg>Personal expenses</li>
+        </ul></div>
+      </div>
+    </div>
+
+    <aside class="side">
+      <div class="card book-card">
+        <div class="from"><span class="small muted">From, per person on quad sharing</span><strong data-pkr="365000"></strong><span class="small muted pkr-note" hidden>Billed in PKR</span></div>
+        <div class="field"><label>Departure date</label>
+          <div class="dates">
+            <div class="date">Jan<b>14</b></div>
+            <div class="date on">Jan<b>21</b></div>
+            <div class="date full">Jan<b>28</b></div>
+            <div class="date">Feb<b>04</b></div>
+            <div class="date">Feb<b>11</b></div>
+            <div class="date">Feb<b>18</b></div>
+          </div>
+        </div>
+        <div class="row-2" style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <div class="field"><label>Adults</label><select class="input"><option>2</option><option>3</option><option>4</option></select></div>
+          <div class="field"><label>Room</label><select class="input"><option>Quad</option><option>Triple</option><option>Double</option></select></div>
+        </div>
+        <button class="btn btn-primary btn-block" style="height:50px" data-quote="15 day Umrah, 4 Star, 21 Jan">Get a quote</button>
+        <a class="btn btn-wa btn-block" target="_blank" rel="noopener" href="https://wa.me/923174504353?text=Assalam-o-Alaikum%2C%20I%20am%20interested%20in%20the%2015%20day%20Umrah%2C%204%20Star%20package"><svg class="icon"><use href="#i-wa"/></svg>Ask on WhatsApp</a>
+        <a class="btn btn-ghost btn-block" href="brochure.html" target="_blank"><svg class="icon"><use href="#i-download"/></svg>Download package PDF</a>
+      </div>
+      <div class="card helper"><span class="avatar">HA</span><div><b>Speak to an Umrah advisor</b><div class="muted">Replies on WhatsApp in about 10 minutes</div></div></div>
+    </aside>
+  </div>
+</main>
+
+<footer class="footer" style="padding:28px 0"><div class="wrap"><div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap"><span>© 2026 A TO Z Travels (Pvt) Ltd</span><span>Prices in PKR. Other currencies shown for reference.</span></div></div></footer>
+
+<a class="wa-float" href="https://wa.me/923174504353" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg><use href="#i-wa"/></svg></a>
+
+<div class="modal" id="quote-modal" role="dialog" aria-modal="true">
+  <div class="modal-box">
+    <div class="modal-head"><div><span class="small muted">Get a quote</span><h3 data-subject style="margin-top:4px">Package</h3></div><button class="close" aria-label="Close">×</button></div>
+    <div class="modal-body">
+      <form style="display:grid;gap:14px">
+        <div class="field"><label>Full name <span class="req">*</span></label><input class="input" required></div>
+        <div class="field"><label>WhatsApp number <span class="req">*</span></label><div class="phone-group"><select class="input"><option>+92</option><option>+44</option><option>+1</option></select><input class="input" required placeholder="300 1234567"></div></div>
+        <div class="field"><label>Email <span class="req">*</span></label><input class="input" type="email" required></div>
+        <button class="btn btn-primary btn-block" style="height:50px">Send request</button>
+      </form>
+      <div class="sent" hidden style="text-align:center;padding:24px 0"><h3>Request received</h3><p class="muted" style="margin-top:8px">We sent a confirmation to your WhatsApp and email.</p></div>
+    </div>
+  </div>
+</div>
+<div class="mock-note">Mockup. Hotel names, prices and dates are placeholders.</div>
+<script src="assets/app.js"></script>
+</body>
+</html>

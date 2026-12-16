@@ -1,0 +1,44 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "mockups/index.html"
+        ],
+        "createdAt": "2026-12-16T12:42:49.184Z",
+        "reason": "White text sits on photos under a dark gradient overlay; verified in rendered screenshots"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "mockups/brochure.html"
+        ],
+        "createdAt": "2026-12-16T12:42:49.197Z",
+        "reason": "Cover text sits on a photo under a dark overlay; verified in rendered screenshots"
+      },
+      {
+        "rule": "tiny-text",
+        "value": "*",
+        "files": [
+          "mockups/brochure.html"
+        ],
+        "createdAt": "2026-12-16T12:42:49.206Z",
+        "reason": "A4 print document; 8.5pt is standard print body size"
+      },
+      {
+        "rule": "repeating-stripes-gradient",
+        "value": "*",
+        "files": [
+          "mockups/brochure.html"
+        ],
+        "createdAt": "2026-12-16T12:42:49.216Z",
+        "reason": "Placeholder QR code until real QR generation"
+      }
+    ]
+  }
+}

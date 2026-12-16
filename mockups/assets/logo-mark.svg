@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="A to Z Travel and Tours">
+  <!-- Stand-in redraw of the client emblem. Replace with the original artwork file before launch. -->
+  <defs><clipPath id="c"><circle cx="100" cy="100" r="92"/></clipPath></defs>
+  <g clip-path="url(#c)">
+    <rect width="200" height="200" fill="#F5A912"/>
+    <circle cx="136" cy="128" r="44" fill="#FBF3C4"/>
+    <g stroke="#F5A912" stroke-width="2.4" stroke-linecap="round">
+      <path d="M112 112h46M120 120h40M106 126h30M140 126h22"/>
+    </g>
+    <path d="M0 136c60-14 140-14 200 0v70H0z" fill="#136B80"/>
+    <g fill="none" stroke="#FBF3C4" stroke-width="2.4" stroke-linecap="round">
+      <path d="M118 150c8 3 16 2 24-4M128 162c6 2 12 1 18-3"/>
+    </g>
+    <path d="M0 176c40-14 80-18 112-14 30 4 60 2 88-8v60H0z" fill="#0E141C"/>
+    <path d="M100 168c-10-30-14-62-6-98l5 1c-6 34-1 66 10 96z" fill="#0E141C"/>
+    <g fill="#0E141C">
+      <path d="M97 70C80 52 56 48 36 56c20-2 38 4 52 18-18-6-40-2-56 14 18-8 38-8 54 0z"/>
+      <path d="M97 70C88 46 66 36 46 38c22 6 36 16 44 30z"/>
+      <path d="M99 70c4-24 22-42 46-44-18 8-30 22-36 40 14-14 36-18 56-10-22 0-38 8-50 20z"/>
+      <path d="M99 70c18-6 40 0 54 16-18-8-34-8-46-2 12 8 20 22 22 38-10-16-22-28-32-34z"/>
+      <path d="M96 72c-16 4-30 18-34 40 8-14 18-24 30-30-6 12-8 26-4 40 2-18 8-34 12-46z"/>
+    </g>
+    <g fill="none" stroke="#0E141C" stroke-width="3" stroke-linecap="round">
+      <path d="M140 62c4-4 8-4 11 0 3-4 7-4 11-1M128 80c3-3 6-3 9 0 3-3 6-3 9 0M150 92c3-3 6-3 9 0 3-3 6-3 9 0"/>
+    </g>
+  </g>
+</svg>

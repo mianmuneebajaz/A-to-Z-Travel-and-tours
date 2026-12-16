@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin | A to Z Travel & Tours</title>
+<link rel="stylesheet" href="assets/styles.css">
+<style>
+  body { background: var(--paper); }
+  .app { display: grid; grid-template-columns: 240px 1fr; min-height: 100vh; }
+  .sidebar { background: var(--ink); color: #b9c6cc; padding: 22px 14px; display: flex; flex-direction: column; gap: 4px; position: sticky; top: 0; height: 100vh; }
+  .sidebar .logo { color: #fff; padding: 0 8px 22px; }
+  .sidebar .logo small { color: #9aa7b3; }
+  .side-link { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border-radius: 8px; font-size: .9rem; font-weight: 500; cursor: pointer; border: 0; background: none; color: inherit; text-align: left; width: 100%; }
+  .side-link:hover { background: #1a2430; color: #fff; }
+  .side-link.on { background: #213041; color: #fff; }
+  .side-link .count { background: var(--amber); color: var(--ink); font-size: .72rem; font-weight: 700; padding: 2px 7px; border-radius: 999px; }
+  .side-sep { font-size: .72rem; text-transform: uppercase; letter-spacing: .08em; color: #8794a3; padding: 18px 12px 6px; }
+  .main { padding: 28px 36px 60px; min-width: 0; }
+  .top { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 26px; }
+  .top h1 { font-size: 1.8rem; }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
+  .kpi { padding: 18px 20px; }
+  .kpi span { font-size: .82rem; color: var(--ink-3); }
+  .kpi b { display: block; font-size: 1.8rem; font-family: var(--display); font-weight: 500; margin-top: 4px; }
+  .kpi small { font-size: .8rem; color: var(--teal); font-weight: 600; }
+  .panel { padding: 0; }
+  .panel-head { display: flex; justify-content: space-between; align-items: center; padding: 18px 20px; border-bottom: 1px solid var(--line); gap: 12px; flex-wrap: wrap; }
+  .panel-head h2 { font-size: 1.15rem; font-family: var(--sans); font-weight: 700; }
+  table.t { width: 100%; border-collapse: collapse; font-size: .88rem; }
+  table.t th { text-align: left; font-size: .75rem; text-transform: uppercase; letter-spacing: .05em; color: var(--ink-3); padding: 12px 20px; font-weight: 600; background: #fbfaf7; border-bottom: 1px solid var(--line); }
+  table.t td { padding: 14px 20px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+  table.t tr:last-child td { border-bottom: 0; }
+  .status { display: inline-flex; align-items: center; gap: 6px; font-size: .78rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
+  .st-new { background: var(--brass-soft); color: #7d5a24; }
+  .st-quoted { background: var(--teal-soft); color: var(--teal); }
+  .st-won { background: #e2f3e8; color: #17663a; }
+  .sent-ic { display: flex; gap: 6px; }
+  .sent-ic span { font-size: .72rem; font-weight: 700; padding: 3px 7px; border-radius: 6px; background: #e2f3e8; color: #17663a; }
+  .sent-ic span.fail { background: #fbe6e0; color: var(--danger); }
+  .split { display: grid; grid-template-columns: 1fr 340px; gap: 20px; align-items: start; }
+  .form { padding: 22px; display: grid; gap: 18px; }
+  .form .fh { font-family: var(--sans); font-size: .95rem; font-weight: 700; padding-top: 10px; border-top: 1px solid var(--line); }
+  .form .fh:first-of-type { border-top: 0; padding-top: 0; }
+  .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .g3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+  .g4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 14px; }
+  .input { height: 42px; }
+  .uploader { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+  .uploader img, .uploader .add { width: 100%; aspect-ratio: 4/3; object-fit: cover; border-radius: 8px; }
+  .uploader .add { border: 1.5px dashed var(--line); display: grid; place-items: center; color: var(--ink-3); font-size: .82rem; font-weight: 600; background: #fff; }
+  .hotel-row { display: grid; grid-template-columns: 1.4fr .6fr .7fr 1fr auto; gap: 10px; align-items: end; }
+  .switch { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: .9rem; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .switch:last-child { border-bottom: 0; }
+  .sw { width: 40px; height: 22px; border-radius: 999px; background: var(--teal); position: relative; flex: none; }
+  .sw::after { content: ''; position: absolute; top: 3px; right: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; }
+  .sw.off { background: #cfc8bb; }
+  .sw.off::after { right: auto; left: 3px; }
+  .preview { overflow: hidden; }
+  .preview img { width: 100%; height: 140px; object-fit: cover; }
+  .preview .b { padding: 14px 16px; display: grid; gap: 6px; }
+  .tpl { padding: 14px 16px; background: #e7f4ec; border-radius: 12px; font-size: .84rem; color: #1f3d2b; white-space: pre-line; line-height: 1.5; }
+  .panel { overflow-x: auto; }
+  .panel table.t { min-width: 780px; }
+  @media (max-width: 960px) {
+    .app { grid-template-columns: 1fr; grid-template-rows: auto 1fr; min-height: 0; }
+    .sidebar { position: static; height: auto; flex-direction: row; overflow-x: auto; padding: 12px; gap: 6px; align-items: center; }
+    .sidebar .logo { padding: 0 10px 0 4px; }
+    .side-link { width: auto; white-space: nowrap; flex: none; gap: 8px; }
+    .side-sep { display: none; }
+    .main { padding: 20px 16px 48px; }
+    .kpis { grid-template-columns: 1fr 1fr; }
+    .split, .g3, .g4, .g2 { grid-template-columns: 1fr; }
+    .hotel-row { grid-template-columns: 1fr 1fr; }
+    .uploader { grid-template-columns: repeat(3, 1fr); }
+    .top { flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="sidebar">
+    <a class="logo"><img class="logo-mark" src="assets/logo-mark.svg" alt=""><span>A TO Z<small>Admin</small></span></a>
+    <button class="side-link on" data-view="v-leads">Leads <span class="count">12</span></button>
+    <button class="side-link" data-view="v-pkg">Packages</button>
+    <button class="side-link">Pakistan departures</button>
+    <button class="side-link">Visa checklists</button>
+    <button class="side-link">Umrah guide videos</button>
+    <button class="side-link">Reviews</button>
+    <div class="side-sep">Settings</div>
+    <button class="side-link">WhatsApp and email templates</button>
+    <button class="side-link">Currency and language</button>
+    <button class="side-link">Users</button>
+  </aside>
+
+  <main class="main">
+    <!-- Leads view -->
+    <div id="v-leads">
+      <div class="top"><h1>Leads</h1><div style="display:flex;gap:10px"><input class="input" placeholder="Search name or WhatsApp" style="width:260px"><button class="btn btn-ghost btn-sm">Export CSV</button></div></div>
+      <div class="kpis">
+        <div class="card kpi"><span>New today</span><b>12</b><small>5 from Google Ads</small></div>
+        <div class="card kpi"><span>Awaiting quote</span><b>7</b><small>Oldest 2 h ago</small></div>
+        <div class="card kpi"><span>Quoted this week</span><b>58</b><small>Avg reply 34 min</small></div>
+        <div class="card kpi"><span>Booked this month</span><b>23</b><small>PKR 9.4M</small></div>
+      </div>
+      <div class="card panel">
+        <div class="panel-head"><h2>Recent requests</h2><div class="tabs" data-tabs><button class="tab" aria-selected="true">All</button><button class="tab" aria-selected="false">Umrah</button><button class="tab" aria-selected="false">Hajj</button><button class="tab" aria-selected="false">Tours</button><button class="tab" aria-selected="false">Flights</button></div></div>
+        <table class="t">
+          <thead><tr><th>Client</th><th>Request</th><th>Source</th><th>Notified</th><th>Status</th><th></th></tr></thead>
+          <tbody>
+            <tr><td><b>Client name</b><br><span class="muted small">+44 7700 900000 · UK</span></td><td>15 day Umrah, 4 Star<br><span class="muted small">2 adults, 21 Jan</span></td><td>Google Ads</td><td><div class="sent-ic"><span>Email</span><span>WA</span></div></td><td><span class="status st-new">New</span></td><td><button class="btn btn-primary btn-sm">Send quote</button></td></tr>
+            <tr><td><b>Client name</b><br><span class="muted small">+92 300 0000000 · PK</span></td><td>Hunza and Khunjerab, 6 days<br><span class="muted small">4 adults, 26 Dec</span></td><td>Website</td><td><div class="sent-ic"><span>Email</span><span>WA</span></div></td><td><span class="status st-new">New</span></td><td><button class="btn btn-primary btn-sm">Send quote</button></td></tr>
+            <tr><td><b>Client name</b><br><span class="muted small">+1 555 000 0000 · US</span></td><td>Custom trip: Umrah + Istanbul<br><span class="muted small">Family of 5, March</span></td><td>Custom builder</td><td><div class="sent-ic"><span>Email</span><span class="fail">WA failed</span></div></td><td><span class="status st-quoted">Quoted</span></td><td><button class="btn btn-ghost btn-sm">Open</button></td></tr>
+            <tr><td><b>Client name</b><br><span class="muted small">+971 50 000 0000 · UAE</span></td><td>Maldives couple, 5 nights<br><span class="muted small">Feb, flexible</span></td><td>Instagram</td><td><div class="sent-ic"><span>Email</span><span>WA</span></div></td><td><span class="status st-won">Booked</span></td><td><button class="btn btn-ghost btn-sm">Open</button></td></tr>
+            <tr><td><b>Client name</b><br><span class="muted small">+92 321 0000000 · PK</span></td><td>Flights LHE to JED return<br><span class="muted small">GDS search, 3 pax</span></td><td>Flight search</td><td><div class="sent-ic"><span>Email</span><span>WA</span></div></td><td><span class="status st-quoted">Quoted</span></td><td><button class="btn btn-ghost btn-sm">Open</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Package editor view -->
+    <div id="v-pkg" hidden>
+      <div class="top">
+        <div><span class="small muted">Packages / Umrah</span><h1>15 day Umrah, 4 Star</h1></div>
+        <div style="display:flex;gap:10px"><a href="brochure.html" target="_blank" class="btn btn-ghost btn-sm"><svg class="icon"><use href="#i-file"/></svg>Preview PDF</a><a href="package.html" target="_blank" class="btn btn-ghost btn-sm">View on site</a><button class="btn btn-primary btn-sm">Publish</button></div>
+      </div>
+      <div class="split">
+        <div class="card form">
+          <h2 class="fh">Basics</h2>
+          <div class="g3">
+            <div class="field"><label>Category</label><select class="input"><option>Umrah</option><option>Hajj</option><option>Pakistan tour</option><option>International</option><option>Couple</option></select></div>
+            <div class="field"><label>Tier</label><select class="input"><option>Economy</option><option>Economy Plus</option><option>3 Star</option><option selected>4 Star</option><option>5 Star</option></select></div>
+            <div class="field"><label>Duration</label><input class="input" value="15 days, 14 nights"></div>
+          </div>
+          <div class="field"><label>Title</label><input class="input" value="15 day Umrah, 4 Star"></div>
+          <div class="field"><label>Summary</label><textarea class="input">Eight nights in Makkah a short walk from the Haram, six nights in Madinah, Saudia flights and private transport between cities.</textarea></div>
+
+          <h2 class="fh">Photos</h2>
+          <div class="uploader">
+            <img src="https://images.unsplash.com/photo-1592326871020-04f58c1a52f3?w=300&q=60&auto=format&fit=crop" alt="">
+            <img src="https://images.unsplash.com/photo-1720549973451-018d3623b55a?w=300&q=60&auto=format&fit=crop" alt="">
+            <img src="https://images.unsplash.com/photo-1711261817080-8f064416206c?w=300&q=60&auto=format&fit=crop" alt="">
+            <img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=300&q=60&auto=format&fit=crop" alt="">
+            <div class="add">+ Add photo</div>
+          </div>
+
+          <h2 class="fh">Hotels</h2>
+          <div class="hotel-row">
+            <div class="field"><label>Hotel</label><input class="input" value="Makkah hotel"></div>
+            <div class="field"><label>Nights</label><input class="input" value="8"></div>
+            <div class="field"><label>Distance</label><input class="input" value="450 m"></div>
+            <div class="field"><label>Google Earth location</label><input class="input" value="21.4195, 39.8247"></div>
+            <button class="btn btn-ghost btn-sm" style="height:42px">Check</button>
+          </div>
+          <div class="hotel-row">
+            <div class="field"><input class="input" value="Madinah hotel"></div>
+            <div class="field"><input class="input" value="6"></div>
+            <div class="field"><input class="input" value="300 m"></div>
+            <div class="field"><input class="input" value="24.4687, 39.6112"></div>
+            <button class="btn btn-ghost btn-sm" style="height:42px">Check</button>
+          </div>
+
+          <h2 class="fh">Rates in PKR</h2>
+          <div class="g4">
+            <div class="field"><label>Sharing</label><input class="input" value="Quad"></div>
+            <div class="field"><label>Adult</label><input class="input" value="365,000"></div>
+            <div class="field"><label>Child</label><input class="input" value="318,000"></div>
+            <div class="field"><label>Infant</label><input class="input" value="95,000"></div>
+          </div>
+          <div class="g4">
+            <div class="field"><input class="input" value="Triple"></div>
+            <div class="field"><input class="input" value="389,000"></div>
+            <div class="field"><input class="input" value="318,000"></div>
+            <div class="field"><input class="input" value="95,000"></div>
+          </div>
+          <button class="btn btn-ghost btn-sm" style="justify-self:start">+ Add sharing type</button>
+
+          <h2 class="fh">Departure dates</h2>
+          <div style="display:flex;gap:8px;flex-wrap:wrap"><span class="chip">14 Jan</span><span class="chip">21 Jan</span><span class="chip" style="text-decoration:line-through">28 Jan, full</span><span class="chip">4 Feb</span><span class="chip">11 Feb</span><button class="btn btn-ghost btn-sm">+ Add date</button></div>
+
+          <h2 class="fh">Itinerary, inclusions, exclusions</h2>
+          <div class="g2">
+            <div class="field"><label>Included, one per line</label><textarea class="input" rows="5">Umrah visa and Saudi insurance
+Return flights, 2 × 23 kg
+14 nights in 4 star hotels</textarea></div>
+            <div class="field"><label>Not included, one per line</label><textarea class="input" rows="5">Lunch and dinner
+Haramain train upgrade
+Extra baggage</textarea></div>
+          </div>
+        </div>
+
+        <div style="display:grid;gap:16px;position:sticky;top:20px">
+          <div class="card" style="padding:18px 20px">
+            <div class="switch"><span>Published</span><span class="sw"></span></div>
+            <div class="switch"><span>Show price on site</span><span class="sw"></span></div>
+            <div class="switch"><span>Feature on homepage</span><span class="sw"></span></div>
+            <div class="switch"><span>Allow PDF download</span><span class="sw"></span></div>
+            <div class="switch"><span>Ramadan badge</span><span class="sw off"></span></div>
+          </div>
+          <div class="card preview">
+            <img src="https://images.unsplash.com/photo-1592326871020-04f58c1a52f3?w=600&q=60&auto=format&fit=crop" alt="">
+            <div class="b"><span class="small muted">Card preview</span><b>15 day Umrah, 4 Star</b><span class="small">From PKR 365,000</span></div>
+          </div>
+          <div class="card" style="padding:18px 20px;display:grid;gap:10px">
+            <b class="small">WhatsApp message the client receives</b>
+            <div class="tpl">Assalam-o-Alaikum {name},
+Thank you for your request for *15 day Umrah, 4 Star* ({travellers}, {date}).
+Our advisor will send your quotation here shortly.
+A to Z Travel & Tours</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+<div class="mock-note">Mockup. Client names and numbers are placeholders.</div>
+<script src="assets/app.js"></script>
+<script>
+  document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('[data-view]').forEach(x => {
+      x.classList.toggle('on', x === b);
+      document.getElementById(x.dataset.view).hidden = x !== b;
+    });
+  }));
+</script>
+</body>
+</html>
