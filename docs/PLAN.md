@@ -2,7 +2,7 @@
 
 Status: draft for client review, 16 Dec 2026.
 
-Client: A TO Z Travels (Pvt) Ltd. Founder and CEO: Ahmad. Business and WhatsApp number: +92 317 4504353.
+Client: A TO Z Travels (Pvt) Ltd. Founder and CEO: Ahmad. Business and WhatsApp number: +92 317 4504353. Facebook: https://www.facebook.com/p/A-to-Z-Travel-and-Tours-61553096171533/ . Instagram: https://www.instagram.com/atoztravels.pk/ (@atoztravels.pk). Tagline from the CEO: "Your journey, our responsibility".
 
 Mockups live in `mockups/`. Open `mockups/index.html` in a browser, or serve the folder with `python3 -m http.server`.
 
@@ -143,5 +143,5 @@ Estimates assume one developer and that the client sends content on time.
 6. Show starting prices on the site, or quote only?
 7. Visa checklists: which countries, and do you have the PDFs or the content?
 8. Do you need online payment or deposits now or later?
-9. Who has access to the domain's DNS settings?
+9. Who has access to the domain's DNS settings, and which domain is it? The Instagram handle suggests atoztravels.pk, while the CEO's sketch shows atoztravels.com. The mockups still use info@atoztravel.pk as a placeholder.
 10. Real package list for launch: how many Umrah, Hajj, Pakistan, international and couple packages?

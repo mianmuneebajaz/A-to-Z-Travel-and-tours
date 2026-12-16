@@ -38,6 +38,15 @@
         ],
         "createdAt": "2026-12-16T12:42:49.216Z",
         "reason": "Placeholder QR code until real QR generation"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "mockups/package.html"
+        ],
+        "createdAt": "2026-12-16T13:05:54.396Z",
+        "reason": "Tour hero text sits on photos under a dark gradient overlay; verified in rendered screenshots"
       }
     ]
   }
