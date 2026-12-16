@@ -17,6 +17,7 @@ const SPRITE = `
   <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" d="M8 5v14l11-7L8 5Z"/></symbol>
   <symbol id="i-file" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" d="M6 3h8l4 4v14H6V3Zm8 0v4h4M9 12h6m-6 4h6"/></symbol>
   <symbol id="i-swap" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M7 4 4 7l3 3M4 7h13m0 13 3-3-3-3m3 3H7"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></symbol>
   <symbol id="i-earth" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.6"/><path fill="none" stroke="currentColor" stroke-width="1.6" d="M5.5 7.5c2 .5 3 2 2.5 3.5s1 2.5 2.5 2.5 1.5 2 1 3.5M14 3.5c-.5 1.5.5 2.5 2 3s1.5 2.5 3 2.5"/></symbol>
   <symbol id="i-menu" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></symbol>
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="m16 16 4 4"/></symbol>
@@ -92,10 +93,14 @@ if (tierTabs) {
   tierTabs.addEventListener('tabchange', e => {
     const tier = e.detail.textContent.trim();
     grid.querySelectorAll('.pkg').forEach(card => {
-      const h = card.querySelector('h3');
+      const h = card.querySelector('h3 a') || card.querySelector('h3');
       h.textContent = h.textContent.replace(/(Economy Plus|Economy|\d Star)$/, tier);
       const q = card.querySelector('[data-quote]');
       if (q) q.dataset.quote = h.textContent;
+      card.querySelectorAll('a[data-pkg]').forEach(a => {
+        const base = a.hasAttribute('data-brochure') ? 'brochure.html' : 'package.html';
+        a.href = `${base}?id=${a.dataset.pkg}` + (tier === '4 Star' ? '' : `&tier=${encodeURIComponent(tier)}`);
+      });
       card.querySelectorAll('[data-pkr]').forEach(el => { el.dataset.pkr = Math.round(el.dataset.base * TIER_FACTOR[tier] / 1000) * 1000; });
     });
     renderPrices();

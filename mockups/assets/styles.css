@@ -305,3 +305,20 @@ input[type="checkbox"]:not(.toggle input), input[type="radio"] { width: 18px; he
 .mock-note { padding-right: 34px; }
 .mock-x { position: absolute; top: 4px; right: 4px; width: 26px; height: 26px; border: 0; border-radius: 50%; background: transparent; color: #6b5413; font-size: 1.1rem; line-height: 1; cursor: pointer; }
 .mock-x:hover { background: #f3e3b0; }
+
+/* Whole card opens the detail page; buttons inside stay clickable */
+.pkg, .dep, .couple, .hajj-card { position: relative; }
+.card-link { color: inherit; transition: color .2s; }
+.card-link::after { content: ''; position: absolute; inset: 0; z-index: 1; }
+.pkg .actions, .pkg .price a, .dep .btn, .couple-actions, .hajj-actions .btn-primary { position: relative; z-index: 2; }
+.pkg, .dep, .couple, .hajj-card { cursor: pointer; }
+.pkg:hover .card-link, .dep:hover .card-link, .couple:hover .card-link { color: var(--teal); }
+.pkg:hover, .couple:hover, .hajj-card:hover { box-shadow: var(--shadow); }
+.pkg .media img, .couple > img { transition: transform .6s var(--ease); }
+.pkg:hover .media img, .couple:hover > img { transform: scale(1.04); }
+.pkg .media, .couple { overflow: hidden; }
+.card-link:focus-visible { outline: none; }
+.card-link:focus-visible::after { outline: 2px solid var(--teal); outline-offset: 2px; border-radius: inherit; }
+.hajj-actions, .couple-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.hajj-actions .btn { flex: 1; }
+.couple-actions .btn { flex: 1 1 100%; }

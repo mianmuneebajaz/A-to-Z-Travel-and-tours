@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Package PDF, 15 day Umrah 4 Star</title>
+<title>Package PDF | A to Z Travel & Tours</title>
 <link rel="icon" href="assets/logo-mark.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/styles.css">
 <style>
@@ -33,61 +33,48 @@
   th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); }
   th { font-size: 8.5pt; text-transform: uppercase; letter-spacing: .05em; color: var(--ink-3); background: var(--sand); }
   ul.l { margin: 0; padding-left: 14px; display: grid; gap: 4px; color: var(--ink-2); }
-  .days div { display: grid; grid-template-columns: 22mm 1fr; gap: 8px; padding: 5px 0; border-bottom: 1px dashed var(--line); }
-  .days b { color: var(--teal); }
+  .days .day { display: grid; grid-template-columns: 24mm 1fr; gap: 8px; padding: 5px 0; border-bottom: 1px dashed var(--line); }
+  .days .d { color: var(--teal); font-weight: 700; }
+  .days p { color: var(--ink-2); font-size: 9pt; }
+  ul.l { list-style: none; padding: 0; }
+  ul.l li { display: flex; gap: 6px; }
+  ul.l[data-p="excl"] svg { color: var(--danger); }
+  ul.l svg { width: 10pt; height: 10pt; flex: none; margin-top: 2px; color: var(--teal); }
+  .title-row { display: flex; gap: 6px; flex-wrap: wrap; }
+  .title-row .chip { background: rgba(255, 255, 255, .9); }
+  .summary { color: var(--ink-2); font-size: 10.5pt; }
+  .cover p b { color: var(--amber); font-size: 13pt; }
+  .hotel span { display: block; color: var(--ink-2); font-size: 8.5pt; margin-top: 2px; }
   .foot { background: var(--ink); color: #c9d3d8; padding: 7mm 14mm; display: flex; justify-content: space-between; align-items: center; font-size: 8.5pt; }
   .foot b { color: #fff; }
   .toolbar { width: 210mm; margin: 0 auto 16px; display: flex; justify-content: flex-end; gap: 8px; }
 </style>
 </head>
-<body>
+<body data-page="brochure">
 <div class="toolbar"><button class="btn btn-primary btn-sm" onclick="print()">Print or save as PDF</button></div>
 
 <div class="page">
   <div class="cover">
-    <img src="https://images.unsplash.com/photo-1720549973451-018d3623b55a?w=1400&q=70&auto=format&fit=crop" alt="">
-    <div class="top"><span class="logo" style="color:#fff"><img class="logo-mark" src="assets/logo-mark.svg" alt=""><span>A TO Z<small style="color:#e3e9ec">Travel and Tours</small></span></span><span>Ref AZ-UM-4S-015 · Issued 16 Dec 2026</span></div>
-    <div><span class="chip" style="background:rgba(255,255,255,.9)">Umrah · 4 Star</span><h1 style="margin-top:10px">15 day Umrah, 4 Star</h1><p>Departs Lahore 21 January 2027 · Makkah 8 nights · Madinah 6 nights</p></div>
+    <img data-p="cover" src="https://images.unsplash.com/photo-1592326871020-04f58c1a52f3?w=1400&q=70&auto=format&fit=crop" alt="">
+    <div class="top"><span class="logo" style="color:#fff"><img class="logo-mark" src="assets/logo-mark.svg" alt=""><span>A TO Z<small style="color:#e3e9ec">Travel and Tours</small></span></span><span><span data-p="ref"></span> · Issued 16 Dec 2026</span></div>
+    <div><div class="title-row" data-p="chips"></div><h1 style="margin-top:10px" data-p="title"></h1><p>From <b data-p="from"></b> <span data-p="from-note"></span></p></div>
   </div>
   <div class="inner">
-    <div class="facts">
-      <div><b>Saudia, direct</b><span>LHE to JED, MED to LHE</span></div>
-      <div><b>Umrah visa</b><span>Included</span></div>
-      <div><b>Private GMC</b><span>All transfers</span></div>
-      <div><b>From PKR 365,000</b><span>Per person, quad</span></div>
-    </div>
+    <p class="summary" data-p="summary"></p>
+    <div class="facts" data-p="facts"></div>
     <div class="two">
+      <div><h2 class="s">Where you stay</h2><div style="display:grid;gap:10px" data-p="hotels"></div></div>
       <div>
-        <h2 class="s">Hotels</h2>
-        <div style="display:grid;gap:10px">
-          <div class="hotel"><img src="https://images.unsplash.com/photo-1618773928121-c32242e63f39?w=300&q=70&auto=format&fit=crop" alt=""><div><b>Makkah hotel, 4 Star</b><p>8 nights · 450 m to Haram</p><p>Google Earth: 21.4195, 39.8247</p></div></div>
-          <div class="hotel"><img src="https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=300&q=70&auto=format&fit=crop" alt=""><div><b>Madinah hotel, 4 Star</b><p>6 nights · 300 m to Masjid an-Nabawi</p><p>Google Earth: 24.4687, 39.6112</p></div></div>
-        </div>
-      </div>
-      <div>
-        <h2 class="s">Rates per person</h2>
-        <table>
-          <tr><th>Sharing</th><th>Adult</th><th>Child</th><th>Infant</th></tr>
-          <tr><td>Quad</td><td><b>365,000</b></td><td>318,000</td><td>95,000</td></tr>
-          <tr><td>Triple</td><td><b>389,000</b></td><td>318,000</td><td>95,000</td></tr>
-          <tr><td>Double</td><td><b>432,000</b></td><td>318,000</td><td>95,000</td></tr>
-        </table>
-        <p class="muted" style="font-size:8.5pt;margin-top:6px">All prices in PKR. Valid 48 hours from issue. Airfare subject to availability.</p>
+        <h2 class="s" data-p="rates-title"></h2>
+        <table data-p="rates"></table>
+        <p class="muted" style="font-size:8.5pt;margin-top:6px"><span data-p="rate-note"></span> All prices in PKR.</p>
+        <p style="font-size:9pt;margin-top:8px"><b>Departures:</b> <span data-p="dates"></span></p>
       </div>
     </div>
-    <div>
-      <h2 class="s">Day by day</h2>
-      <div class="days">
-        <div><b>Day 1</b><span>Lahore to Jeddah, transfer to Makkah, perform Umrah with group guide</span></div>
-        <div><b>Day 2 to 8</b><span>Makkah. Ziyarat on day 4: Arafat, Muzdalifah, Mina, Jabal al-Nour</span></div>
-        <div><b>Day 9</b><span>Private transfer to Madinah, about 5 hours</span></div>
-        <div><b>Day 10 to 14</b><span>Madinah. Ziyarat: Quba, Uhud, Masjid al-Qiblatayn</span></div>
-        <div><b>Day 15</b><span>Return flight Madinah to Lahore</span></div>
-      </div>
-    </div>
+    <div><h2 class="s">Day by day</h2><div class="days" data-p="days"></div></div>
     <div class="two">
-      <div><h2 class="s">Included</h2><ul class="l"><li>Umrah visa and Saudi insurance</li><li>Return flights, 2 × 23 kg</li><li>14 nights, 4 star hotels</li><li>Private transfers and ziyarat</li><li>Local SIM with data</li></ul></div>
-      <div><h2 class="s">Not included</h2><ul class="l"><li>Lunch and dinner</li><li>Haramain train upgrade</li><li>Extra baggage</li><li>Personal expenses</li></ul></div>
+      <div><h2 class="s">Included</h2><ul class="l" data-p="incl"></ul></div>
+      <div><h2 class="s">Not included</h2><ul class="l" data-p="excl"></ul></div>
     </div>
   </div>
   <div class="foot">
@@ -96,5 +83,9 @@
   </div>
 </div>
 <div class="mock-note">Mockup of the PDF the site generates. The QR is a placeholder.</div>
+<svg width="0" height="0" style="position:absolute"><symbol id="i-check" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="m5 12.5 4.5 4.5L19 7.5"/></symbol><symbol id="i-x" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></symbol></svg>
+<script src="assets/packages.js"></script>
+<script src="assets/package-page.js"></script>
+<script>document.querySelectorAll('[data-pkr]').forEach(el => { el.textContent = 'PKR ' + Number(el.dataset.pkr).toLocaleString('en-PK'); });</script>
 </body>
 </html>
